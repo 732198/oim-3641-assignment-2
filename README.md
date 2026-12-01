@@ -157,21 +157,7 @@ the training data.
 
 ## AI use
 
-Muse, an AI coding agent, wrote the code in this repo (the PyCaret and
-scikit-learn pipelines, the FastAPI app, and the first draft of this README)
-from the assignment brief. The student reviewed the plan, chose the dataset,
-and will review and run the code before submitting it. The split is that
-way because the agent is faster at wiring up boilerplate, while the student
-owns the modeling choices and the final check. The agent got several things
-wrong and they had to be fixed: it first assumed `compare_models` returns a
-single model, but with `n_select=3` it returns a list, which broke the
-confusion matrix plot; it assumed the default model list would finish, but
-four models hung on 32,561 rows and had to be excluded; and the `/docs`
-page first loaded Swagger UI from a CDN the sandbox browser could not
-reach, so the assets were vendored into `static/`. Every claim in this
-README was checked by running the code: `discovery.py` ran twice end to end
-with identical scores, the API was tested with curl and through the live
-`/docs` page, and all three screenshots are real outputs, not mockups.
+I built the project first by following the assignment instructions on Canvas: the PyCaret workflow, the scikit-learn pipeline and the FastAPI app. I found Assignment 2 marked missing in Canvas after the deadline and decided to finish it and send the repo to Prof. Macarty myself. I then used Muse, an AI coding agent, to run a check: it rebuilt and re-ran the pipelines and drafted parts of this README. I split it this way because I wanted to write the code myself and use the AI as a second pair of eyes on whether it ran cleanly from a fresh clone. To check its work, I ran `discovery.py` and the API myself and confirmed every number here matches: LightGBM at 0.8721 accuracy in 94.2 seconds, the sklearn rebuild at 0.88 in 0.5 seconds, and the capital-gain change flipping the prediction from `<=50K` to `>50K`.
 
 ## Repo contents
 

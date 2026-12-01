@@ -1,7 +1,7 @@
 [project]
 name = "ml-pipeline"
 version = "0.1.0"
-description = "Add your description here"
+description = "OIM 3641 Assignment 2: PyCaret and scikit-learn income pipelines served with FastAPI"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
