@@ -118,7 +118,7 @@ plot_model(best, plot="confusion_matrix", save=True)
 # plot_model saves "Confusion Matrix.png" in the working directory.
 saved_cm = Path("Confusion Matrix.png")
 if saved_cm.exists():
-    saved_cm.rename(IMAGES / "confusion_matrix.png")
+    saved_cm.replace(IMAGES / "confusion_matrix.png")
     print("Confusion matrix saved to images/confusion_matrix.png")
 
 pycaret_time = time.time() - pycaret_start

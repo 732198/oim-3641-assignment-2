@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi[standard]>=0.165.0",
+    "lightgbm>=4.5,<4.7",
     "pycaret>=3.3.2",
     "six>=1.17.0",
 ]

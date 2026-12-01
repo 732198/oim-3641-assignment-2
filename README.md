@@ -44,6 +44,11 @@ The API runs at http://127.0.0.1:8000, docs at http://127.0.0.1:8000/docs.
 The docs page uses vendored Swagger UI assets in `static/`, so it works with
 no CDN access.
 
+`lightgbm` is pinned below 4.7: on Windows, LightGBM 4.7.0 crashes inside
+PyCaret, which then silently drops it from `compare_models`. Run times vary
+by machine (a later Windows run took 62.1 seconds for PyCaret and 0.3 seconds
+for sklearn, with identical scores).
+
 ## Results
 
 PyCaret `compare_models(n_select=3)`, 5-fold CV on the training split,
