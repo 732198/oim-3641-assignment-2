@@ -157,7 +157,7 @@ the training data.
 
 ## AI use
 
-I built the project first by following the assignment instructions on Canvas: the PyCaret workflow, the scikit-learn pipeline and the FastAPI app. I found Assignment 2 marked missing in Canvas after the deadline and decided to finish it and send the repo to Prof. Macarty myself. I then used Muse, an AI coding agent, to run a check: it rebuilt and re-ran the pipelines and drafted parts of this README. I split it this way because I wanted to write the code myself and use the AI as a second pair of eyes on whether it ran cleanly from a fresh clone. To check its work, I ran `discovery.py` and the API myself and confirmed every number here matches: LightGBM at 0.8721 accuracy in 94.2 seconds, the sklearn rebuild at 0.88 in 0.5 seconds, and the capital-gain change flipping the prediction from `<=50K` to `>50K`.
+I built the project first by following the assignment instructions on Canvas: the PyCaret workflow, the scikit-learn pipeline and the FastAPI app. I found Assignment 2 marked missing in Canvas after the deadline and decided to finish it and send the repo to Prof. Macarty myself. I then used Muse, an AI coding agent, to run a check: it rebuilt and re-ran the pipelines and drafted parts of this README from my results. I split it this way because I wanted to write the code myself and use the AI as a second pair of eyes on whether it ran cleanly from a fresh clone. To check its work, I ran `discovery.py` and the API myself and confirmed every number here matches: LightGBM at 0.8721 accuracy in 94.2 seconds, the sklearn rebuild at 0.88 in 0.5 seconds, and the capital-gain change flipping the prediction from `<=50K` to `>50K`.
 
 ## Repo contents
 
