@@ -1,0 +1,30 @@
+{
+  "pycaret_seconds": 94.2,
+  "pycaret_top3": {
+    "lightgbm": {
+      "Accuracy": 0.8721,
+      "AUC": 0.9256,
+      "Recall": 0.8721,
+      "Prec.": 0.8676,
+      "F1": 0.8682
+    },
+    "gbc": {
+      "Accuracy": 0.8632,
+      "AUC": 0.92,
+      "Recall": 0.8632,
+      "Prec.": 0.8577,
+      "F1": 0.8564
+    },
+    "ada": {
+      "Accuracy": 0.8574,
+      "AUC": 0.9129,
+      "Recall": 0.8574,
+      "Prec.": 0.8512,
+      "F1": 0.8512
+    }
+  },
+  "pycaret_best": "LGBMClassifier",
+  "sklearn_seconds": 0.5,
+  "sklearn_model": "LGBMClassifier",
+  "sklearn_report": "              precision    recall  f1-score   support\n\n       <=50K       0.90      0.94      0.92      7417\n        >50K       0.78      0.67      0.72      2352\n\n    accuracy                           0.88      9769\n   macro avg       0.84      0.81      0.82      9769\nweighted avg       0.87      0.88      0.87      9769\n"
+}
