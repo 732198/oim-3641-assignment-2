@@ -6,9 +6,8 @@ Predict whether a US adult earns more than $50,000 a year from census
 attributes (age, education, occupation, hours worked, capital gains, and so
 on). A bank or benefits program could use this to triage applications: flag
 likely high earners for premium products, or route likely lower earners to
-assistance programs. The prediction is a starting point for a human decision,
-not a decision by itself, because income depends on factors no census row
-captures.
+assistance programs. A person should still make the final call, because
+income depends on factors no census row captures.
 
 ## Dataset
 
@@ -82,22 +81,20 @@ modeling itself is about 10 lines: `setup()`, `compare_models()` and
 confusion matrix. Rebuilding the same LightGBM model by hand in scikit-learn
 took about 60 lines: the train/test split, the `ColumnTransformer` with
 imputation, scaling and one-hot encoding, the `Pipeline`, fitting, and the
-classification report. But PyCaret took 94.2 seconds while the sklearn
+classification report. PyCaret took 94.2 seconds while the sklearn
 section took 0.5 seconds, because PyCaret trains every model across 5 CV
 folds and then refits the top 3 on the full training data, while sklearn
-trains one model once. The scores differ for a structural reason: PyCaret
-reports averages across CV folds on the training data (LightGBM accuracy
-0.8721), while the sklearn report is a single held-out test set (accuracy
-0.88). Different data, different averaging, so a small gap is expected and
-neither number is wrong. The metric that matters most here is recall on the
+trains one model once. The scores differ because PyCaret reports averages
+across CV folds on the training data (LightGBM accuracy 0.8721), while the
+sklearn report uses a single held-out test set (accuracy 0.88). They measure
+different data, so a small gap is expected. The metric that matters most here is recall on the
 `>50K` class, currently 0.67: one in three high earners is missed, and
 accuracy hides that because 75.9% of people earn `<=50K`. If this model were
 used to find high earners, that miss rate is the number to improve first.
 
 ![PyCaret comparison table](images/pycaret_comparison.png)
 
-The table image above was rendered from the actual `compare_models` output
-printed by `discovery.py`.
+`discovery.py` draws this table from its own `compare_models` output.
 
 ![Confusion matrix](images/confusion_matrix.png)
 
@@ -109,8 +106,8 @@ false `<=50K`.
 ![FastAPI docs prediction](images/fastapi_docs.png)
 
 Successful prediction through the Swagger UI at `/docs` (Try it out):
-HTTP 200 with `{"prediction": "<=50K"}`. The screenshot was taken in a real
-headless Chrome session driving the live app.
+HTTP 200 with `{"prediction": "<=50K"}`, taken with headless Chrome against
+the running app.
 
 ## Sample API request and response
 
@@ -155,10 +152,9 @@ Same person as above, with one change: `capital-gain` raised from 2,174 to
 
 The prediction flips from `<=50K` to `>50K`. That makes sense for the
 business problem: large capital gains signal investment income and wealth,
-which strongly track total income above $50K. The model is not saying the
-gain itself is income; it is using the gain as evidence that this person
-sits in the higher income band, which matches how capital gains behave in
-the training data.
+which strongly track total income above $50K. The model treats a large gain
+as evidence that this person is in the higher income band, which matches how
+capital gains behave in the training data.
 
 ## AI use
 
